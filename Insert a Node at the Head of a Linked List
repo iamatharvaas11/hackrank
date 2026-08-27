@@ -1,0 +1,49 @@
+import java.io.*;
+import java.util.*;
+
+class SinglyLinkedListNode {
+    int data;
+    SinglyLinkedListNode next;
+
+    SinglyLinkedListNode(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+public class Solution {
+
+    public static SinglyLinkedListNode insertNodeAtHead(
+            SinglyLinkedListNode head, int data) {
+
+        SinglyLinkedListNode newNode = new SinglyLinkedListNode(data);
+
+        newNode.next = head;
+
+        return newNode;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        SinglyLinkedListNode head = null;
+
+        for (int i = 0; i < n; i++) {
+            int data = sc.nextInt();
+
+            head = insertNodeAtHead(head, data);
+        }
+
+        SinglyLinkedListNode current = head;
+
+        while (current != null) {
+            System.out.println(current.data);
+            current = current.next;
+        }
+
+        sc.close();
+    }
+}
